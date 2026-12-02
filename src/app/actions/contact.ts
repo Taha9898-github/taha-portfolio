@@ -106,7 +106,9 @@ export async function submitInquiry(
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: "Portfolio Inquiry <onboarding@resend.dev>",
+      from:
+        process.env.RESEND_FROM_EMAIL ??
+        "Portfolio Inquiry <onboarding@resend.dev>",
       to: [CONTACT_EMAIL],
       replyTo: email,
       subject: `پیام جدید از ${name} در پورتفولیو`,

@@ -51,6 +51,11 @@ describe("ProjectDetailPage (/projects/[slug])", () => {
       name: /بازگشت به پروژه‌ها/,
     });
     expect(backLink).toHaveAttribute("href", "/#projects");
+
+    expect(
+      screen.getByRole("navigation", { name: /ناوبری اصلی/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
   it("calls notFound() when slug does not match any published project", async () => {

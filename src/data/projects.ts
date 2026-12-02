@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
 
 /**
  * Static list of Upcoming Slots (per ADR-0001).
- * Append or replace entries as upcoming work moves into published Projects.
+ * Append or replace entries as upcoming slots move into published Projects.
  */
 export const UPCOMING_SLOTS: UpcomingSlot[] = [
   {

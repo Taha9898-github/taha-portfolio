@@ -1,9 +1,4 @@
-const QUICK_LINKS = [
-  { href: "#about", label: "درباره من" },
-  { href: "#skills", label: "مهارت‌ها" },
-  { href: "#projects", label: "پروژه‌ها" },
-  { href: "#contact", label: "تماس" },
-] as const;
+import { NAV_ITEMS } from "@/data/navigation";
 
 export function Footer() {
   return (
@@ -22,7 +17,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="دسترسی سریع" className="flex flex-wrap justify-center gap-5 sm:gap-6">
-          {QUICK_LINKS.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}

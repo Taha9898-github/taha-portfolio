@@ -39,7 +39,7 @@ describe("HomePage", () => {
 
     const footerLinks = within(footer).getAllByRole("link");
     const hrefs = footerLinks.map((link) => link.getAttribute("href"));
-    for (const target of ["#about", "#skills", "#projects", "#contact"]) {
+    for (const target of ["/#about", "/#skills", "/#projects", "/#contact"]) {
       expect(hrefs).toContain(target);
     }
   });

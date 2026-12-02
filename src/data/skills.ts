@@ -3,7 +3,6 @@ export type SkillGroupId = "frontend" | "languages" | "workflow";
 export interface Skill {
   readonly name: string;
   readonly context: string;
-  readonly badge?: string;
 }
 
 export interface SkillGroup {

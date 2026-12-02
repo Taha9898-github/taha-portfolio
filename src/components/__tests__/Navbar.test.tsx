@@ -3,12 +3,12 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { Navbar } from "@/components/Navbar";
 
 describe("Navbar", () => {
-  it("renders brand identity and section links (#about, #skills, #projects, #contact)", () => {
+  it("renders brand identity and section links (/#about, /#skills, /#projects, /#contact)", () => {
     render(<Navbar />);
 
     expect(screen.getByText("طاها نیکوئی")).toBeInTheDocument();
 
-    const expectedHrefs = ["#about", "#skills", "#projects", "#contact"];
+    const expectedHrefs = ["/#about", "/#skills", "/#projects", "/#contact"];
     const links = screen.getAllByRole("link");
     const hrefs = links.map((link) => link.getAttribute("href"));
 

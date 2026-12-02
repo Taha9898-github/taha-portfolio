@@ -1,14 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
-
-const NAV_ITEMS = [
-  { href: "#about", label: "درباره من" },
-  { href: "#skills", label: "مهارت‌ها" },
-  { href: "#projects", label: "پروژه‌ها" },
-  { href: "#contact", label: "تماس" },
-] as const;
+import { NAV_ITEMS } from "@/data/navigation";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -16,8 +11,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#07070A]/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-90"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C3AED] font-display text-sm font-bold text-white shadow-lg shadow-[#3B82F6]/20">
@@ -26,7 +21,7 @@ export function Navbar() {
           <span className="font-display text-base font-bold tracking-tight sm:text-lg">
             طاها نیکوئی
           </span>
-        </a>
+        </Link>
 
         <nav
           aria-label="ناوبری اصلی"
@@ -45,7 +40,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#contact"
+            href="/#contact"
             className="hidden rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-4 py-1.5 text-xs font-medium text-[#60A5FA] transition-all hover:border-[#60A5FA] hover:bg-[#3B82F6]/20 md:inline-flex"
           >
             شروع همکاری

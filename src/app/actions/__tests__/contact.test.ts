@@ -27,9 +27,11 @@ function buildFormData(fields: Record<string, string>): FormData {
 
 describe("submitInquiry Server Action", () => {
   const originalApiKey = process.env.RESEND_API_KEY;
+  const originalFromEmail = process.env.RESEND_FROM_EMAIL;
 
   beforeEach(() => {
     delete process.env.RESEND_API_KEY;
+    delete process.env.RESEND_FROM_EMAIL;
     vi.clearAllMocks();
   });
 
@@ -38,6 +40,11 @@ describe("submitInquiry Server Action", () => {
       process.env.RESEND_API_KEY = originalApiKey;
     } else {
       delete process.env.RESEND_API_KEY;
+    }
+    if (originalFromEmail !== undefined) {
+      process.env.RESEND_FROM_EMAIL = originalFromEmail;
+    } else {
+      delete process.env.RESEND_FROM_EMAIL;
     }
   });
 
@@ -93,6 +100,7 @@ describe("submitInquiry Server Action", () => {
     expect(Resend).toHaveBeenCalledWith("re_test_123456");
     expect(mockSend).toHaveBeenCalledWith(
       expect.objectContaining({
+        from: "Portfolio Inquiry <onboarding@resend.dev>",
         to: ["nikoeetaha@gmail.com"],
         replyTo: "ali@example.com",
       })
@@ -101,6 +109,26 @@ describe("submitInquiry Server Action", () => {
     if (result.status === "sent") {
       expect(result.message).toMatch(/[\u0600-\u06FF]/);
     }
+  });
+
+  it("uses RESEND_FROM_EMAIL when configured", async () => {
+    process.env.RESEND_API_KEY = "re_test_123456";
+    process.env.RESEND_FROM_EMAIL = "Taha <hello@taha.dev>";
+    mockSend.mockResolvedValueOnce({ data: { id: "email_456" }, error: null });
+
+    const formData = buildFormData({
+      name: "علی رضایی",
+      email: "ali@example.com",
+      message: "سلام، علاقه‌مند به همکاری در طراحی محصول هستیم.",
+    });
+
+    await submitInquiry(INITIAL_STATE, formData);
+
+    expect(mockSend).toHaveBeenCalledWith(
+      expect.objectContaining({
+        from: "Taha <hello@taha.dev>",
+      })
+    );
   });
 
   it("returns error state with mailto fallback when Resend delivery fails", async () => {

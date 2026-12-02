@@ -119,4 +119,43 @@ describe("ContactSection", () => {
       await screen.findByText("لطفاً یک نشانی ایمیل معتبر وارد کنید.")
     ).toBeInTheDocument();
   });
+
+  it("preserves form input values on validation_error and shows instant client-side validation on blur/change", async () => {
+    mockSubmitInquiry.mockResolvedValueOnce({
+      status: "validation_error",
+      message: "لطفاً خطاهای فرم را بررسی و برطرف کنید.",
+      fieldErrors: {
+        message: "لطفاً پیام خود را با حداقل ۱۰ کاراکتر بنویسید.",
+      },
+    });
+
+    render(<ContactSection />);
+
+    const nameInput = screen.getByRole("textbox", { name: /^نام$/i });
+    const emailInput = screen.getByRole("textbox", { name: /^ایمیل$/i });
+    const messageInput = screen.getByRole("textbox", { name: /^پیام$/i });
+
+    fireEvent.change(nameInput, { target: { value: "طاها" } });
+    fireEvent.change(emailInput, { target: { value: "invalid-email" } });
+    fireEvent.blur(emailInput);
+
+    expect(
+      screen.getByText("لطفاً یک نشانی ایمیل معتبر وارد کنید.")
+    ).toBeInTheDocument();
+
+    fireEvent.change(emailInput, { target: { value: "taha@example.com" } });
+    expect(
+      screen.queryByText("لطفاً یک نشانی ایمیل معتبر وارد کنید.")
+    ).not.toBeInTheDocument();
+
+    fireEvent.change(messageInput, { target: { value: "سلام" } });
+    fireEvent.submit(nameInput.closest("form")!);
+
+    expect(
+      await screen.findByText("لطفاً پیام خود را با حداقل ۱۰ کاراکتر بنویسید.")
+    ).toBeInTheDocument();
+    expect(nameInput).toHaveValue("طاها");
+    expect(emailInput).toHaveValue("taha@example.com");
+    expect(messageInput).toHaveValue("سلام");
+  });
 });
