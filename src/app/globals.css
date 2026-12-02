@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-arad), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-rooyin), var(--font-arad), sans-serif;
+
+  --color-obsidian: #07070A;
+  --color-obsidian-surface: #0E0E14;
+  --color-obsidian-elevated: #14141E;
+  --color-electric-blue: #3B82F6;
+  --color-electric-blue-soft: #60A5FA;
+  --color-deep-violet: #7C3AED;
+  --color-deep-violet-soft: #8B5CF6;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #07070A;
+  color: #F4F4F8;
+  font-family: var(--font-arad), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Isolate English technical terms inside RTL Persian prose */
+.ltr-token {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
