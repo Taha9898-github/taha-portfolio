@@ -8,3 +8,17 @@ vi.mock("next/font/local", () => ({
     style: { fontFamily: "mock" },
   }),
 }));
+
+if (typeof IntersectionObserver === "undefined") {
+  globalThis.IntersectionObserver = class IntersectionObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+    root = null;
+    rootMargin = "";
+    thresholds = [];
+  } as unknown as typeof globalThis.IntersectionObserver;
+}
