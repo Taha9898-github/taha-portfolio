@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroShell } from "@/components/HeroShell";
+import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
@@ -7,6 +8,7 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroShell />
+        <ContactSection />
       </main>
     </div>
   );
