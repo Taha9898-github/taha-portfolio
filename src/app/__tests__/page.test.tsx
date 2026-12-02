@@ -3,8 +3,8 @@ import { render, screen, within } from "@testing-library/react";
 import HomePage from "@/app/page";
 
 describe("HomePage", () => {
-  it("renders Taha Nikoee hero identity, LTR-isolated tech terms, and section anchors", () => {
-    const { container } = render(<HomePage />);
+  it("renders Taha Nikoee hero identity, LTR-isolated tech terms, and section anchors", async () => {
+    const { container } = render(await HomePage());
 
     expect(
       screen.getByRole("heading", { level: 1, name: /طاها نیکوئی/ })
@@ -29,8 +29,8 @@ describe("HomePage", () => {
     expect(contactCta).toHaveAttribute("href", "#contact");
   });
 
-  it("renders a responsive footer with quick section links and Taha Nikoee copyright", () => {
-    render(<HomePage />);
+  it("renders a responsive footer with quick section links and Taha Nikoee copyright", async () => {
+    render(await HomePage());
 
     const footer = screen.getByRole("contentinfo");
     expect(footer).toBeInTheDocument();

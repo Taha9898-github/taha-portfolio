@@ -15,8 +15,8 @@ import ProjectDetailPage, {
 } from "@/app/projects/[slug]/page";
 
 describe("ProjectDetailPage (/projects/[slug])", () => {
-  it("generates static params for all published projects", () => {
-    const params = generateStaticParams();
+  it("generates static params for all published projects", async () => {
+    const params = await generateStaticParams();
     expect(params).toContainEqual({ slug: "taha-portfolio" });
   });
 

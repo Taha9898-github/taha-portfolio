@@ -5,21 +5,25 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { FlagshipBadge, ProjectLinks } from "@/components/ProjectElements";
-import { PROJECTS, getProjectBySlug } from "@/data/projects";
+import { getPortfolioData } from "@/lib/portfolio-store";
+
+export const dynamic = "force-dynamic";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const data = await getPortfolioData();
+  return data.projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const data = await getPortfolioData();
+  const project = data.projects.find((p) => p.slug === slug);
   if (!project) {
     return {};
   }
@@ -45,7 +49,8 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const data = await getPortfolioData();
+  const project = data.projects.find((p) => p.slug === slug);
 
   if (!project) {
     notFound();

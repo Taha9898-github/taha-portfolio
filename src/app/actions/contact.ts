@@ -3,6 +3,7 @@
 import { Resend } from "resend";
 import { z } from "zod";
 import { CONTACT_EMAIL } from "@/data/contact";
+import { appendInquiry, getPortfolioData } from "@/lib/portfolio-store";
 
 const inquirySchema = z.object({
   name: z
@@ -51,12 +52,27 @@ export type InquiryActionState =
       mailtoUrl: string;
     };
 
-function buildMailtoUrl(name: string, email: string, message: string): string {
+function buildMailtoUrl(
+  name: string,
+  email: string,
+  message: string,
+  targetEmail: string
+): string {
   const subject = encodeURIComponent(`پیام همکاری از طرف ${name}`);
   const body = encodeURIComponent(
     `نام: ${name}\nایمیل: ${email}\n\nپیام:\n${message}`
   );
-  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  return `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+}
+
+async function persistInquirySafe(
+  entry: Parameters<typeof appendInquiry>[0]
+): Promise<void> {
+  try {
+    await appendInquiry(entry);
+  } catch {
+    // Non-fatal on read-only filesystems; delivery status still surfaces to visitor.
+  }
 }
 
 export async function submitInquiry(
@@ -90,15 +106,31 @@ export async function submitInquiry(
   }
 
   const { name, email, message } = parsed.data;
-  const mailtoUrl = buildMailtoUrl(name, email, message);
+  let targetEmail = CONTACT_EMAIL;
+  try {
+    const data = await getPortfolioData();
+    targetEmail =
+      data.contactChannels.find((c) => c.id === "email")?.value ??
+      CONTACT_EMAIL;
+  } catch {
+    targetEmail = CONTACT_EMAIL;
+  }
+
+  const mailtoUrl = buildMailtoUrl(name, email, message, targetEmail);
   const apiKey = process.env.RESEND_API_KEY?.trim();
 
   if (!apiKey) {
+    await persistInquirySafe({
+      name,
+      email,
+      message,
+      deliveryStatus: "fallback",
+    });
     return {
       status: "fallback",
       message:
-        "سرویس ارسال مستقیم در حال حاضر پیکربندی نشده است؛ می‌توانید پیام خود را مستقیم با ایمیل ارسال کنید یا نشانی ایمیل را کپی کنید.",
-      email: CONTACT_EMAIL,
+        "سرویس ارسال مستقیم در حال حاضر پیکربندی نشده است؛ پیام شما در پنل مدیریت ذخیره شد و می‌توانید مستقیم با ایمیل نیز ارسال کنید.",
+      email: targetEmail,
       mailtoUrl,
     };
   }
@@ -109,32 +141,50 @@ export async function submitInquiry(
       from:
         process.env.RESEND_FROM_EMAIL ??
         "Portfolio Inquiry <onboarding@resend.dev>",
-      to: [CONTACT_EMAIL],
+      to: [targetEmail],
       replyTo: email,
       subject: `پیام جدید از ${name} در پورتفولیو`,
       text: `نام: ${name}\nایمیل: ${email}\n\nپیام:\n${message}`,
     });
 
     if (error) {
+      await persistInquirySafe({
+        name,
+        email,
+        message,
+        deliveryStatus: "error",
+      });
       return {
         status: "error",
         message:
           "ارسال پیام با خطا مواجه شد. لطفاً از طریق ایمیل مستقیم یا تلگرام در تماس باشید.",
-        email: CONTACT_EMAIL,
+        email: targetEmail,
         mailtoUrl,
       };
     }
 
+    await persistInquirySafe({
+      name,
+      email,
+      message,
+      deliveryStatus: "sent",
+    });
     return {
       status: "sent",
       message: "پیام شما با موفقیت ارسال شد. به‌زودی پاسخ خواهم داد.",
     };
   } catch {
+    await persistInquirySafe({
+      name,
+      email,
+      message,
+      deliveryStatus: "error",
+    });
     return {
       status: "error",
       message:
         "در ارتباط با سرویس ارسال ایمیل مشکلی پیش آمد. می‌توانید مستقیم ایمیل بفرستید.",
-      email: CONTACT_EMAIL,
+      email: targetEmail,
       mailtoUrl,
     };
   }

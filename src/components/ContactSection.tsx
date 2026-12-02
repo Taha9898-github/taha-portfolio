@@ -21,6 +21,7 @@ import { Reveal, SpotlightCard } from "@/components/motion/MotionPrimitives";
 import {
   CONTACT_CHANNELS,
   CONTACT_EMAIL,
+  type ContactChannel,
   type ContactChannelKind,
 } from "@/data/contact";
 
@@ -67,7 +68,15 @@ const CHANNEL_ICONS: Record<ContactChannelKind, ReactNode> = {
   telegram: <Send className="h-5 w-5 text-[#8B5CF6]" />,
 };
 
-export function ContactSection() {
+interface ContactSectionProps {
+  channels?: readonly ContactChannel[];
+}
+
+export function ContactSection({
+  channels = CONTACT_CHANNELS,
+}: ContactSectionProps) {
+  const contactEmail =
+    channels.find((c) => c.id === "email")?.value ?? CONTACT_EMAIL;
   const [state, formAction, isPending] = useActionState(
     submitInquiry,
     INITIAL_STATE
@@ -87,7 +96,7 @@ export function ContactSection() {
 
   async function handleCopyEmail() {
     try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      await navigator.clipboard.writeText(contactEmail);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -146,7 +155,7 @@ export function ContactSection() {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Contact Channels */}
           <Reveal delay={0.05} className="space-y-4 lg:col-span-5">
-            {CONTACT_CHANNELS.map((channel) => (
+            {channels.map((channel) => (
               <SpotlightCard key={channel.id} className="p-4">
                 <div className="flex items-center justify-between gap-4">
                   <a

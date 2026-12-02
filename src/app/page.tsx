@@ -5,20 +5,25 @@ import { SkillsSection } from "@/components/SkillsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
-import { PROFILE } from "@/data/profile";
-import { SKILL_GROUPS } from "@/data/skills";
-import { PROJECTS, UPCOMING_SLOTS } from "@/data/projects";
+import { getPortfolioData } from "@/lib/portfolio-store";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const data = await getPortfolioData();
+
   return (
     <div className="min-h-screen bg-[#07070A] text-[#F4F4F8]">
       <Navbar />
       <main>
         <HeroShell />
-        <AboutSection profile={PROFILE} />
-        <SkillsSection groups={SKILL_GROUPS} />
-        <ProjectsSection projects={PROJECTS} upcomingSlots={UPCOMING_SLOTS} />
-        <ContactSection />
+        <AboutSection profile={data.profile} />
+        <SkillsSection groups={data.skillGroups} />
+        <ProjectsSection
+          projects={data.projects}
+          upcomingSlots={data.upcomingSlots}
+        />
+        <ContactSection channels={data.contactChannels} />
       </main>
       <Footer />
     </div>
