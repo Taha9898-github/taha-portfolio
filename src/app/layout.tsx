@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { AmbientEffects } from "@/components/motion/AmbientEffects";
 import "./globals.css";
 
 const arad = localFont({
@@ -76,6 +77,7 @@ export default function RootLayout({
       className={`${arad.variable} ${rooyin.variable} dark`}
     >
       <body className="min-h-screen bg-[#07070A] text-[#F4F4F8] font-sans antialiased selection:bg-[#3B82F6]/30 selection:text-white">
+        <AmbientEffects />
         {children}
       </body>
     </html>

@@ -77,11 +77,13 @@ export function SpotlightCard({
   };
 
   return (
-    <div
+    <motion.div
       data-reduced-motion={prefersReducedMotion ? "true" : "false"}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E14]/90 transition-colors hover:border-[#3B82F6]/35 ${className}`.trim()}
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+      transition={{ duration: 0.22, ease: "easeOut" }}
+      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E14]/90 transition-colors hover:border-[#3B82F6]/40 hover:shadow-lg hover:shadow-[#3B82F6]/10 ${className}`.trim()}
     >
       {!prefersReducedMotion && (
         <div
@@ -95,6 +97,6 @@ export function SpotlightCard({
         />
       )}
       <div className="relative z-10">{children}</div>
-    </div>
+    </motion.div>
   );
 }

@@ -40,7 +40,7 @@ describe("ProjectDetailPage (/projects/[slug])", () => {
     expect(screen.getByText("Next.js")).toBeInTheDocument();
 
     const githubLink = screen.getByRole("link", {
-      name: /مشاهده کد منبع در GitHub/,
+      name: /مشاهده کد منبع در GitHub|سورس کد در گیت‌هاب/,
     });
     expect(githubLink).toHaveAttribute(
       "href",

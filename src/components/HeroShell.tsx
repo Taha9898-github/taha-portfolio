@@ -10,14 +10,20 @@ export function HeroShell() {
       aria-labelledby="hero-heading"
       className="relative isolate overflow-hidden py-20 sm:py-28 lg:py-36"
     >
-      {/* Ambient Obsidian studio glows */}
+      {/* Architectural dot-grid backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-1/4 -z-10 h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-[120px]"
+        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_35%,transparent_100%)]"
+      />
+
+      {/* Ambient Obsidian studio aurora glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-1/4 -z-10 h-80 w-80 animate-pulse rounded-full bg-[#3B82F6]/20 blur-[120px] [animation-duration:7s]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/4 -z-10 h-80 w-80 rounded-full bg-[#7C3AED]/15 blur-[120px]"
+        className="pointer-events-none absolute -bottom-24 left-1/4 -z-10 h-80 w-80 animate-pulse rounded-full bg-[#7C3AED]/20 blur-[120px] [animation-delay:2s] [animation-duration:9s]"
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -55,10 +61,10 @@ export function HeroShell() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#3B82F6] to-[#7C3AED] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#3B82F6]/20 transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#3B82F6] to-[#7C3AED] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_26px_rgba(59,130,246,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(124,58,237,0.45)]"
               >
                 <span>مشاهده پروژه‌ها</span>
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
               </a>
 
               <a
