@@ -1,4 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 
 const { mockSend } = vi.hoisted(() => ({
   mockSend: vi.fn(),
@@ -28,14 +31,19 @@ function buildFormData(fields: Record<string, string>): FormData {
 describe("submitInquiry Server Action", () => {
   const originalApiKey = process.env.RESEND_API_KEY;
   const originalFromEmail = process.env.RESEND_FROM_EMAIL;
+  let tempDir: string;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "contact-test-"));
+    process.env.PORTFOLIO_DATA_PATH = path.join(tempDir, "portfolio.json");
     delete process.env.RESEND_API_KEY;
     delete process.env.RESEND_FROM_EMAIL;
     vi.clearAllMocks();
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    delete process.env.PORTFOLIO_DATA_PATH;
+    await fs.rm(tempDir, { recursive: true, force: true });
     if (originalApiKey !== undefined) {
       process.env.RESEND_API_KEY = originalApiKey;
     } else {
