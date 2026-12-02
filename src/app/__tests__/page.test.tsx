@@ -9,8 +9,12 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /طاها نیکوئی/ })
     ).toBeInTheDocument();
-    expect(screen.getByText(/۱۷ ساله/)).toBeInTheDocument();
-    expect(screen.getByText(/طراح وب و توسعه‌دهنده محصولات دیجیتال/)).toBeInTheDocument();
+    expect(screen.getAllByText(/۱۷ ساله/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/طراح وب و توسعه‌دهنده محصولات دیجیتال/).length).toBeGreaterThanOrEqual(1);
+
+    expect(container.querySelector("section#about")).toBeInTheDocument();
+    expect(container.querySelector("section#skills")).toBeInTheDocument();
+    expect(screen.getByText("AI-Assisted Product Engineering")).toBeInTheDocument();
 
     const ltrElements = container.querySelectorAll('[dir="ltr"]');
     expect(ltrElements.length).toBeGreaterThan(0);
