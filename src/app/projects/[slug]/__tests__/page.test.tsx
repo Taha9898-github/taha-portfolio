@@ -10,6 +10,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import ProjectDetailPage, {
+  generateMetadata,
   generateStaticParams,
 } from "@/app/projects/[slug]/page";
 
@@ -60,5 +61,30 @@ describe("ProjectDetailPage (/projects/[slug])", () => {
       })
     ).rejects.toThrow("NEXT_NOT_FOUND");
     expect(notFoundMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("generates Persian SEO, OpenGraph, and Twitter metadata for valid project slugs", async () => {
+    const meta = await generateMetadata({
+      params: Promise.resolve({ slug: "taha-portfolio" }),
+    });
+
+    expect(String(meta.title)).toContain("پورتفولیو شخصی طاها نیکوئی");
+    expect(meta.description).toBeTruthy();
+    expect(meta.openGraph).toMatchObject({
+      type: "article",
+      locale: "fa_IR",
+      title: expect.stringContaining("پورتفولیو شخصی طاها نیکوئی"),
+      description: meta.description,
+    });
+    expect(meta.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: expect.stringContaining("پورتفولیو شخصی طاها نیکوئی"),
+      description: meta.description,
+    });
+
+    const missingMeta = await generateMetadata({
+      params: Promise.resolve({ slug: "unknown-project-slug" }),
+    });
+    expect(missingMeta).toEqual({});
   });
 });

@@ -21,9 +21,22 @@ export async function generateMetadata({
     return {};
   }
 
+  const title = `${project.title} | طاها نیکوئی`;
+
   return {
-    title: `${project.title} | طاها نیکوئی`,
+    title,
     description: project.summary,
+    openGraph: {
+      type: "article",
+      locale: "fa_IR",
+      title,
+      description: project.summary,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: project.summary,
+    },
   };
 }
 

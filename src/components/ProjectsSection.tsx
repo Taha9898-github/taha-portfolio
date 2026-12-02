@@ -20,7 +20,7 @@ export function ProjectsSection({
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-t border-white/10 py-20 sm:py-28"
+      className="relative scroll-mt-24 border-t border-white/10 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl space-y-3">

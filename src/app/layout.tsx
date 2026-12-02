@@ -26,10 +26,42 @@ const rooyin = localFont({
   display: "swap",
 });
 
+const SITE_TITLE = "طاها نیکوئی | طراح وب و توسعه‌دهنده محصولات دیجیتال";
+const SITE_DESCRIPTION =
+  "پورتفولیو رسمی طاها نیکوئی — طراح وب و توسعه‌دهنده ۱۷ ساله محصولات دیجیتال با تمرکز بر Next.js، رابط‌های مدرن و مهندسی محصول.";
+
 export const metadata: Metadata = {
-  title: "طاها نیکوئی | طراح وب و توسعه‌دهنده محصولات دیجیتال",
-  description:
-    "پورتفولیو رسمی طاها نیکوئی — طراح وب و توسعه‌دهنده ۱۷ ساله محصولات دیجیتال با تمرکز بر Next.js، رابط‌های مدرن و مهندسی محصول.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://taha-nikoee.vercel.app"
+  ),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "طاها نیکوئی",
+    "Taha Nikoee",
+    "طراح وب",
+    "توسعه‌دهنده فرانت‌اند",
+    "Next.js",
+    "TypeScript",
+    "پورتفولیو",
+  ],
+  authors: [{ name: "طاها نیکوئی", url: "https://github.com/Taha9898-github/" }],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    siteName: "طاها نیکوئی",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

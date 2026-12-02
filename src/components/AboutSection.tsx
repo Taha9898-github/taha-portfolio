@@ -10,7 +10,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative py-20 sm:py-24"
+      className="relative scroll-mt-24 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

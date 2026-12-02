@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import HomePage from "@/app/page";
 
 describe("HomePage", () => {
@@ -12,8 +12,11 @@ describe("HomePage", () => {
     expect(screen.getAllByText(/۱۷ ساله/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/طراح وب و توسعه‌دهنده محصولات دیجیتال/).length).toBeGreaterThanOrEqual(1);
 
-    expect(container.querySelector("section#about")).toBeInTheDocument();
-    expect(container.querySelector("section#skills")).toBeInTheDocument();
+    for (const id of ["about", "skills", "projects", "contact"]) {
+      const section = container.querySelector(`section#${id}`);
+      expect(section).toBeInTheDocument();
+      expect(section).toHaveClass("scroll-mt-24");
+    }
     expect(screen.getByText("AI-Assisted Product Engineering")).toBeInTheDocument();
 
     const ltrElements = container.querySelectorAll('[dir="ltr"]');
@@ -24,5 +27,20 @@ describe("HomePage", () => {
 
     const contactCta = screen.getByRole("link", { name: /گفت‌وگو و همکاری/ });
     expect(contactCta).toHaveAttribute("href", "#contact");
+  });
+
+  it("renders a responsive footer with quick section links and Taha Nikoee copyright", () => {
+    render(<HomePage />);
+
+    const footer = screen.getByRole("contentinfo");
+    expect(footer).toBeInTheDocument();
+    expect(footer).toHaveTextContent(/طاها نیکوئی/);
+    expect(footer).toHaveTextContent(/Taha Nikoee/);
+
+    const footerLinks = within(footer).getAllByRole("link");
+    const hrefs = footerLinks.map((link) => link.getAttribute("href"));
+    for (const target of ["#about", "#skills", "#projects", "#contact"]) {
+      expect(hrefs).toContain(target);
+    }
   });
 });
