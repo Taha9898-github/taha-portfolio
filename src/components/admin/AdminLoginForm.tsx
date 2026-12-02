@@ -47,6 +47,24 @@ export function AdminLoginForm({ isConfigured }: AdminLoginFormProps) {
         <form action={formAction} className="space-y-4">
           <div>
             <label
+              htmlFor="admin-username"
+              className="mb-1.5 block text-xs font-medium text-zinc-300"
+            >
+              نام کاربری
+            </label>
+            <input
+              id="admin-username"
+              name="username"
+              type="text"
+              required
+              dir="ltr"
+              placeholder="Taha"
+              className="w-full rounded-xl border border-white/10 bg-[#07070A] px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-[#3B82F6]"
+            />
+          </div>
+
+          <div>
+            <label
               htmlFor="admin-password"
               className="mb-1.5 block text-xs font-medium text-zinc-300"
             >

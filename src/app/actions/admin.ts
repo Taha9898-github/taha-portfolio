@@ -10,7 +10,7 @@ import {
   createSessionToken,
   isAdminAuthenticated,
   isAdminConfigured,
-  verifyAdminPassword,
+  verifyAdminCredentials,
 } from "@/lib/admin-auth";
 import { updatePortfolioData } from "@/lib/portfolio-store";
 import type { Project, ProjectLink } from "@/data/projects";
@@ -52,11 +52,12 @@ export async function loginAdminAction(
     };
   }
 
+  const username = String(formData.get("username") ?? "");
   const password = String(formData.get("password") ?? "");
-  if (!verifyAdminPassword(password)) {
+  if (!verifyAdminCredentials(username, password)) {
     return {
       status: "error",
-      message: "رمز عبور نادرست است.",
+      message: "نام کاربری یا رمز عبور نادرست است.",
     };
   }
 

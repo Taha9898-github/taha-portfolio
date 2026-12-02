@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import {
   isAdminConfigured,
   verifyAdminPassword,
+  verifyAdminCredentials,
   createSessionToken,
   verifySessionToken,
 } from "../admin-auth";
@@ -29,6 +30,14 @@ describe("admin-auth", () => {
     expect(verifyAdminPassword("super-secret-password")).toBe(true);
     expect(verifyAdminPassword("wrong-password")).toBe(false);
     expect(verifyAdminPassword("")).toBe(false);
+  });
+
+  it("verifies username and password when ADMIN_USERNAME is configured", () => {
+    process.env.ADMIN_USERNAME = "Taha";
+    expect(verifyAdminCredentials("Taha", "super-secret-password")).toBe(true);
+    expect(verifyAdminCredentials("Other", "super-secret-password")).toBe(false);
+    expect(verifyAdminCredentials("", "super-secret-password")).toBe(false);
+    delete process.env.ADMIN_USERNAME;
   });
 
   it("creates and verifies signed session tokens and rejects tampered or expired ones", () => {

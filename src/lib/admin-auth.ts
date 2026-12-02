@@ -4,6 +4,11 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE_NAME = "taha_admin_session";
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
+function getAdminUsername(): string | null {
+  const user = process.env.ADMIN_USERNAME?.trim();
+  return user && user.length > 0 ? user : null;
+}
+
 function getAdminPassword(): string | null {
   const pw = process.env.ADMIN_PASSWORD?.trim();
   return pw && pw.length > 0 ? pw : null;
@@ -30,6 +35,22 @@ export function verifyAdminPassword(candidate: string): boolean {
     sha256Buffer(candidate),
     sha256Buffer(expected)
   );
+}
+
+export function verifyAdminCredentials(
+  username: string,
+  password: string
+): boolean {
+  const expectedUser = getAdminUsername();
+  if (expectedUser) {
+    if (!username) return false;
+    const userOk = crypto.timingSafeEqual(
+      sha256Buffer(username.trim()),
+      sha256Buffer(expectedUser)
+    );
+    if (!userOk) return false;
+  }
+  return verifyAdminPassword(password);
 }
 
 function signPayload(payload: string, secret: string): string {
