@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { HeroShell } from "@/components/HeroShell";
 import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
+import { ContactSection } from "@/components/ContactSection";
 import { PROFILE } from "@/data/profile";
 import { SKILL_GROUPS } from "@/data/skills";
 
@@ -13,6 +14,7 @@ export default function HomePage() {
         <HeroShell />
         <AboutSection profile={PROFILE} />
         <SkillsSection groups={SKILL_GROUPS} />
+        <ContactSection />
       </main>
     </div>
   );
