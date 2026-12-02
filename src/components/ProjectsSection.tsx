@@ -43,12 +43,12 @@ export function ProjectsSection({
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <Reveal
               key={project.slug}
               delay={index * 0.06}
-              className={project.isFlagship ? "md:col-span-2 lg:col-span-2" : ""}
+              className={project.isFlagship ? "md:col-span-2" : ""}
             >
               <SpotlightCard
                 className={`group h-full p-6 transition-all duration-300 ${
