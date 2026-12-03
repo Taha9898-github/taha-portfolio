@@ -37,9 +37,7 @@ function shouldUseNetlifyBlobs(): boolean {
   if (process.env.PORTFOLIO_DATA_PATH?.trim()) {
     return false;
   }
-  return (
-    process.env.NETLIFY === "true" || Boolean(process.env.NETLIFY_BLOBS_CONTEXT)
-  );
+  return Boolean(process.env.NETLIFY_BLOBS_CONTEXT);
 }
 
 function getStorePath(): string {

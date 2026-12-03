@@ -100,9 +100,9 @@ describe("portfolio-store", () => {
     expect(parsed.profile.age).toBe(18);
   });
 
-  it("uses Netlify Blobs with strong consistency when running on Netlify", async () => {
+  it("uses Netlify Blobs with strong consistency when NETLIFY_BLOBS_CONTEXT is present", async () => {
     delete process.env.PORTFOLIO_DATA_PATH;
-    process.env.NETLIFY = "true";
+    process.env.NETLIFY_BLOBS_CONTEXT = "test-blobs-context";
     mockBlobGet.mockResolvedValueOnce(null);
 
     const data = await getPortfolioData();
