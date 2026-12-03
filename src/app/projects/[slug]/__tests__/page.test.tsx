@@ -1,4 +1,6 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import os from "node:os";
+import path from "node:path";
 import { render, screen } from "@testing-library/react";
 
 const notFoundMock = vi.fn(() => {
@@ -15,6 +17,17 @@ import ProjectDetailPage, {
 } from "@/app/projects/[slug]/page";
 
 describe("ProjectDetailPage (/projects/[slug])", () => {
+  beforeEach(() => {
+    process.env.PORTFOLIO_DATA_PATH = path.join(
+      os.tmpdir(),
+      `nonexistent-portfolio-${Date.now()}.json`
+    );
+  });
+
+  afterEach(() => {
+    delete process.env.PORTFOLIO_DATA_PATH;
+  });
+
   it("generates static params for all published projects", async () => {
     const params = await generateStaticParams();
     expect(params).toContainEqual({ slug: "taha-portfolio" });

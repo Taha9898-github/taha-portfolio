@@ -1,7 +1,19 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+
+const { mockBlobGet, mockBlobSetJSON, mockGetStore } = vi.hoisted(() => {
+  const get = vi.fn();
+  const setJSON = vi.fn();
+  const getStore = vi.fn(() => ({ get, setJSON }));
+  return { mockBlobGet: get, mockBlobSetJSON: setJSON, mockGetStore: getStore };
+});
+
+vi.mock("@netlify/blobs", () => ({
+  getStore: mockGetStore,
+}));
+
 import {
   getPortfolioData,
   savePortfolioData,
@@ -17,10 +29,15 @@ describe("portfolio-store", () => {
     tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "portfolio-store-"));
     storePath = path.join(tempDir, "portfolio.json");
     process.env.PORTFOLIO_DATA_PATH = storePath;
+    delete process.env.NETLIFY;
+    delete process.env.NETLIFY_BLOBS_CONTEXT;
+    vi.clearAllMocks();
   });
 
   afterEach(async () => {
     delete process.env.PORTFOLIO_DATA_PATH;
+    delete process.env.NETLIFY;
+    delete process.env.NETLIFY_BLOBS_CONTEXT;
     await fs.rm(tempDir, { recursive: true, force: true });
   });
 
@@ -81,5 +98,21 @@ describe("portfolio-store", () => {
     const raw = await fs.readFile(storePath, "utf-8");
     const parsed = JSON.parse(raw);
     expect(parsed.profile.age).toBe(18);
+  });
+
+  it("uses Netlify Blobs with strong consistency when running on Netlify", async () => {
+    delete process.env.PORTFOLIO_DATA_PATH;
+    process.env.NETLIFY = "true";
+    mockBlobGet.mockResolvedValueOnce(null);
+
+    const data = await getPortfolioData();
+    expect(mockGetStore).toHaveBeenCalledWith({
+      name: "taha-portfolio-data",
+      consistency: "strong",
+    });
+    expect(data.profile.name).toBe("طاها نیکوئی");
+
+    await savePortfolioData(data);
+    expect(mockBlobSetJSON).toHaveBeenCalledWith("portfolio", data);
   });
 });

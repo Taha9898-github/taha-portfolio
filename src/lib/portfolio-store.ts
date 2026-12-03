@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { getStore } from "@netlify/blobs";
 import { CONTACT_CHANNELS, type ContactChannel } from "@/data/contact";
 import { PROFILE, type Profile } from "@/data/profile";
 import {
@@ -29,6 +30,18 @@ export interface PortfolioData {
   inquiries: InquiryRecord[];
 }
 
+const BLOB_STORE_NAME = "taha-portfolio-data";
+const BLOB_KEY = "portfolio";
+
+function shouldUseNetlifyBlobs(): boolean {
+  if (process.env.PORTFOLIO_DATA_PATH?.trim()) {
+    return false;
+  }
+  return (
+    process.env.NETLIFY === "true" || Boolean(process.env.NETLIFY_BLOBS_CONTEXT)
+  );
+}
+
 function getStorePath(): string {
   const custom = process.env.PORTFOLIO_DATA_PATH?.trim();
   return custom || path.join(process.cwd(), "data", "portfolio.json");
@@ -45,20 +58,33 @@ function buildDefaultData(): PortfolioData {
   });
 }
 
+function mergeWithDefaults(parsed: Partial<PortfolioData> | null): PortfolioData {
+  const defaults = buildDefaultData();
+  if (!parsed) return defaults;
+  return {
+    profile: parsed.profile ?? defaults.profile,
+    skillGroups: parsed.skillGroups ?? defaults.skillGroups,
+    projects: parsed.projects ?? defaults.projects,
+    upcomingSlots: parsed.upcomingSlots ?? defaults.upcomingSlots,
+    contactChannels: parsed.contactChannels ?? defaults.contactChannels,
+    inquiries: parsed.inquiries ?? defaults.inquiries,
+  };
+}
+
 export async function getPortfolioData(): Promise<PortfolioData> {
+  if (shouldUseNetlifyBlobs()) {
+    const store = getStore({ name: BLOB_STORE_NAME, consistency: "strong" });
+    const existing = (await store.get(BLOB_KEY, {
+      type: "json",
+    })) as Partial<PortfolioData> | null;
+    return mergeWithDefaults(existing);
+  }
+
   const storePath = getStorePath();
   try {
     const raw = await fs.readFile(storePath, "utf-8");
     const parsed = JSON.parse(raw) as Partial<PortfolioData>;
-    const defaults = buildDefaultData();
-    return {
-      profile: parsed.profile ?? defaults.profile,
-      skillGroups: parsed.skillGroups ?? defaults.skillGroups,
-      projects: parsed.projects ?? defaults.projects,
-      upcomingSlots: parsed.upcomingSlots ?? defaults.upcomingSlots,
-      contactChannels: parsed.contactChannels ?? defaults.contactChannels,
-      inquiries: parsed.inquiries ?? defaults.inquiries,
-    };
+    return mergeWithDefaults(parsed);
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === "ENOENT") {
       return buildDefaultData();
@@ -68,6 +94,12 @@ export async function getPortfolioData(): Promise<PortfolioData> {
 }
 
 export async function savePortfolioData(data: PortfolioData): Promise<void> {
+  if (shouldUseNetlifyBlobs()) {
+    const store = getStore({ name: BLOB_STORE_NAME, consistency: "strong" });
+    await store.setJSON(BLOB_KEY, data);
+    return;
+  }
+
   const storePath = getStorePath();
   const dir = path.dirname(storePath);
   await fs.mkdir(dir, { recursive: true });
