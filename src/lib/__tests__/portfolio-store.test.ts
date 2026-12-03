@@ -106,10 +106,7 @@ describe("portfolio-store", () => {
     mockBlobGet.mockResolvedValueOnce(null);
 
     const data = await getPortfolioData();
-    expect(mockGetStore).toHaveBeenCalledWith({
-      name: "taha-portfolio-data",
-      consistency: "strong",
-    });
+    expect(mockGetStore).toHaveBeenCalledWith("taha-portfolio-data");
     expect(data.profile.name).toBe("طاها نیکوئی");
 
     await savePortfolioData(data);

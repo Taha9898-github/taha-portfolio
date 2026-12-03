@@ -32,12 +32,22 @@ export interface PortfolioData {
 
 const BLOB_STORE_NAME = "taha-portfolio-data";
 const BLOB_KEY = "portfolio";
+const BLOB_READ_TIMEOUT_MS = 2500;
 
 function shouldUseNetlifyBlobs(): boolean {
   if (process.env.PORTFOLIO_DATA_PATH?.trim()) {
     return false;
   }
   return Boolean(process.env.NETLIFY_BLOBS_CONTEXT);
+}
+
+async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return await Promise.race([
+    promise,
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("Blob read timed out")), ms)
+    ),
+  ]);
 }
 
 function getStorePath(): string {
@@ -71,11 +81,16 @@ function mergeWithDefaults(parsed: Partial<PortfolioData> | null): PortfolioData
 
 export async function getPortfolioData(): Promise<PortfolioData> {
   if (shouldUseNetlifyBlobs()) {
-    const store = getStore({ name: BLOB_STORE_NAME, consistency: "strong" });
-    const existing = (await store.get(BLOB_KEY, {
-      type: "json",
-    })) as Partial<PortfolioData> | null;
-    return mergeWithDefaults(existing);
+    try {
+      const store = getStore(BLOB_STORE_NAME);
+      const existing = (await withTimeout(
+        store.get(BLOB_KEY, { type: "json" }),
+        BLOB_READ_TIMEOUT_MS
+      )) as Partial<PortfolioData> | null;
+      return mergeWithDefaults(existing);
+    } catch {
+      return buildDefaultData();
+    }
   }
 
   const storePath = getStorePath();
@@ -93,7 +108,7 @@ export async function getPortfolioData(): Promise<PortfolioData> {
 
 export async function savePortfolioData(data: PortfolioData): Promise<void> {
   if (shouldUseNetlifyBlobs()) {
-    const store = getStore({ name: BLOB_STORE_NAME, consistency: "strong" });
+    const store = getStore(BLOB_STORE_NAME);
     await store.setJSON(BLOB_KEY, data);
     return;
   }
