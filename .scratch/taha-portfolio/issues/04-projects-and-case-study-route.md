@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: Next.js App Shell, RTL Design System & Mohammad Darvishi Fonts
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Data layer supports adding unlimited **Projects** and **Upcoming Slots** without layout or component changes
 - [ ] Home page **Projects** section displays the **Flagship Case Study** (this portfolio) with summary, tech stack, and source link, plus two styled **Upcoming Slots**

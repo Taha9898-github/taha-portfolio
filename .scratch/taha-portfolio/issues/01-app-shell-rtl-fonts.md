@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Next.js App Router, TypeScript, Tailwind CSS, and Vitest test runner are configured and working
 - [ ] Mohammad Darvishi's **Arad** (primary) and **Rooyin** (accent) fonts are self-hosted via `next/font/local` and applied cleanly

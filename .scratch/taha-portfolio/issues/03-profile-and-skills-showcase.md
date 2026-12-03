@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: Next.js App Shell, RTL Design System & Mohammad Darvishi Fonts
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Typed data module holds the real **Profile** narrative and categorized **Skills**
 - [ ] About Me section highlights Taha's 17-year-old starting point, learning journey, and product-building mindset

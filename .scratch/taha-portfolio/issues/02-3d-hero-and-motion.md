@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: Next.js App Shell, RTL Design System & Mohammad Darvishi Fonts
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Hero renders a pointer-reactive 3D focal scene on capable viewports without blocking SSR or initial page load
 - [ ] Motion and 3D gracefully simplify or fall back when `prefers-reduced-motion` is enabled or on constrained mobile viewports

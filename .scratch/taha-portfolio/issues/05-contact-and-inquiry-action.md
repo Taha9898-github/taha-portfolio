@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: Next.js App Shell, RTL Design System & Mohammad Darvishi Fonts
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] All four **Contact Channels** (`nikoeetaha@gmail.com`, GitHub, LinkedIn, Telegram `@Pv_Ted1`) render with correct external links and one-click email copy feedback
 - [ ] **Inquiry** form validates name, email, and message with clear Persian error messages
